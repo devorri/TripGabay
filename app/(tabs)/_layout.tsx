@@ -46,48 +46,70 @@ export default function TabLayout() {
         ),
       }}>
       
-      {/* 1. Home */}
+      {/* 1. Home - NO HEADER */}
       <Tabs.Screen
         name="index"
         options={{
           title: 'Home',
+          headerShown: false, // This hides the header with logo
           tabBarIcon: ({ color }) => <TabBarIcon name="th-large" color={color} />,
         }}
       />
 
-      {/* 2. NEW: Booking (The Ride Engine) */}
+      {/* 2. NEW: Booking (The Ride Engine) - NO HEADER */}
       <Tabs.Screen
         name="booking"
         options={{
           title: 'Book Ride',
+          headerShown: false, // This hides the header with logo
           tabBarIcon: ({ color }) => <TabBarIcon name="motorcycle" color={color} />,
         }}
       />
 
-      {/* 3. Explorer (Map) */}
+      {/* 3. Explorer (Map) - NO HEADER */}
       <Tabs.Screen
         name="map"
         options={{
           title: 'Explorer',
+          headerShown: false,
           tabBarIcon: ({ color }) => <TabBarIcon name="map-marker" color={color} />,
         }}
       />
 
-      {/* 4. Wallet */}
+      {/* 4. Wallet - NO HEADER */}
       <Tabs.Screen
         name="wallet"
         options={{
           title: 'Wallet',
+          headerShown: false,
           tabBarIcon: ({ color }) => <TabBarIcon name="credit-card" color={color} />,
         }}
       />
 
-      {/* 5. Account */}
+      {/* 5. Account - NO HEADER */}
       <Tabs.Screen
         name="profile"
         options={{
           title: 'Account',
+          headerShown: false,
           tabBarIcon: ({ color }) => <TabBarIcon name="user" color={color} />,
+        }}
+      />
+
+      {/* Hidden Screens (Accessible but not in tab bar) */}
+      <Tabs.Screen
+        name="tours"
+        options={{
+          href: null, // Hides from tab bar
+          headerShown: false, // No header
+        }}
+      />
+
+      <Tabs.Screen
+        name="history"
+        options={{
+          href: null, // Hides from tab bar
+          headerShown: false, // No header
         }}
       />
     </Tabs>

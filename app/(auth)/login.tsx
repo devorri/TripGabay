@@ -16,6 +16,7 @@ import { supabase } from '@/lib/supabase';
 import { getUserRole } from '@/lib/useRole';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 // Ocean-inspired blue theme (no orange)
 const oceanBlue = '#1A73E8';
@@ -38,85 +39,101 @@ export default function LoginScreen() {
   const router = useRouter();
 
   async function handleLogin() {
-  if (!phone || !password) {
-    alert("Please enter both phone and password.");
-    return;
+    if (!phone || !password) {
+      alert("Please enter both phone and password.");
+      return;
+    }
+
+    setLoading(true);
+
+    try {
+      // Clean the phone number (remove any +63 or 0 prefix)
+      let cleanPhone = phone.trim();
+      
+      // Remove leading 0 if present
+      if (cleanPhone.startsWith('0')) {
+        cleanPhone = cleanPhone.substring(1);
+      }
+      
+      // Remove +63 if present
+      if (cleanPhone.startsWith('+63')) {
+        cleanPhone = cleanPhone.substring(3);
+      }
+      
+      // Remove 63 if present (without +)
+      if (cleanPhone.startsWith('63')) {
+        cleanPhone = cleanPhone.substring(2);
+      }
+
+      console.log("Searching for phone:", cleanPhone);
+
+      // 1. Check if user exists in profiles table
+      const { data: profile, error: profileError } = await supabase
+        .from('profiles')
+        .select('*')
+        .eq('phone_number', cleanPhone) // Search without +63
+        .single();
+
+      console.log("Profile query result:", profile, "Error:", profileError);
+
+      if (profileError || !profile) {
+        alert("Invalid phone number or password.");
+        setLoading(false);
+        return;
+      }
+
+      // 2. Check password (plain text comparison - not secure for production!)
+      // In production, you should use password hashing
+      console.log("Checking password. Input:", password, "Stored:", profile.password);
+      if (profile.password !== password) {
+        alert("Invalid phone number or password.");
+        setLoading(false);
+        return;
+      }
+
+      // 3. Check if user is verified
+      if (!profile.is_verified && profile.role === 'driver') {
+        alert("Your driver account is still pending verification. Please wait for admin approval.");
+        setLoading(false);
+        return;
+      }
+
+      // 4. STORE USER DATA IN ASYNCSTORAGE
+      await AsyncStorage.multiSet([
+        ['user_id', profile.id],
+        ['user_email', profile.email || ''],
+        ['user_name', profile.full_name || 'User'],
+        ['user_phone', profile.phone_number || cleanPhone],
+        ['user_role', profile.role || 'customer']
+      ]);
+
+      console.log("User data stored in AsyncStorage:", {
+        id: profile.id,
+        email: profile.email,
+        name: profile.full_name,
+        phone: profile.phone_number,
+        role: profile.role
+      });
+
+      // 5. Navigate based on role
+      const role = profile.role;
+
+      if (role === 'admin') {
+        router.replace('/(admin)');
+      } else if (role === 'driver') {
+        router.replace('/(driver)');
+      } else if (role === 'customer') {
+        router.replace('/(tabs)');
+      } else {
+        alert("Account error: Role not found. Please contact support.");
+        setLoading(false);
+      }
+    } catch (error) {
+      console.error("Login error:", error);
+      alert("Login failed. Please try again.");
+      setLoading(false);
+    }
   }
-
-  setLoading(true);
-
-  try {
-    // Clean the phone number (remove any +63 or 0 prefix)
-    let cleanPhone = phone.trim();
-    
-    // Remove leading 0 if present
-    if (cleanPhone.startsWith('0')) {
-      cleanPhone = cleanPhone.substring(1);
-    }
-    
-    // Remove +63 if present
-    if (cleanPhone.startsWith('+63')) {
-      cleanPhone = cleanPhone.substring(3);
-    }
-    
-    // Remove 63 if present (without +)
-    if (cleanPhone.startsWith('63')) {
-      cleanPhone = cleanPhone.substring(2);
-    }
-
-    console.log("Searching for phone:", cleanPhone);
-
-    // 1. Check if user exists in profiles table
-    const { data: profile, error: profileError } = await supabase
-      .from('profiles')
-      .select('*')
-      .eq('phone_number', cleanPhone) // Search without +63
-      .single();
-
-    console.log("Profile query result:", profile, "Error:", profileError);
-
-    if (profileError || !profile) {
-      alert("Invalid phone number or password.");
-      setLoading(false);
-      return;
-    }
-
-    // 2. Check password (plain text comparison - not secure for production!)
-    // In production, you should use password hashing
-    console.log("Checking password. Input:", password, "Stored:", profile.password);
-    if (profile.password !== password) {
-      alert("Invalid phone number or password.");
-      setLoading(false);
-      return;
-    }
-
-    // 3. Check if user is verified
-    if (!profile.is_verified && profile.role === 'driver') {
-      alert("Your driver account is still pending verification. Please wait for admin approval.");
-      setLoading(false);
-      return;
-    }
-
-    // 4. Set user session (you might want to use AsyncStorage or Context)
-    // For now, we'll just navigate based on role
-    const role = profile.role;
-
-    if (role === 'admin') {
-      router.replace('/(admin)');
-    } else if (role === 'driver') {
-      router.replace('/(driver)');
-    } else if (role === 'customer') {
-      router.replace('/(tabs)');
-    } else {
-      alert("Account error: Role not found. Please contact support.");
-      setLoading(false);
-    }
-  } catch (error) {
-    console.error("Login error:", error);
-    alert("Login failed. Please try again.");
-    setLoading(false);
-  }
-}
 
   return (
     <LinearGradient

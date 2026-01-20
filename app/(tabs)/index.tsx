@@ -7,14 +7,14 @@ import {
   Dimensions,
   RefreshControl,
   FlatList,
-  View as RNView
+  View as RNView,
+  StatusBar
 } from 'react-native';
 import { Text, View } from '@/components/Themed';
 import { supabase } from '@/lib/supabase';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
-import { IoniconsName } from '@/types/icon-types';
 
 // Ocean-inspired blue theme
 const oceanBlue = '#1A73E8';
@@ -28,9 +28,6 @@ const lightGray = '#F8F9FA';
 const white = '#FFFFFF';
 
 const { width, height } = Dimensions.get('window');
-
-// Helper function for icon type assertion
-const getIconName = (name: string): IoniconsName => name as IoniconsName;
 
 export default function HomeScreen() {
   const [tours, setTours] = useState<any[]>([]);
@@ -77,27 +74,27 @@ export default function HomeScreen() {
           colors={[tropicalTeal, oceanBlue]}
           style={styles.tourImagePlaceholder}
         >
-          <Ionicons name={getIconName("map-outline")} size={40} color={white} />
+          <Ionicons name="map-outline" size={40} color={white} />
         </LinearGradient>
       )}
       
-      <View style={styles.tourContent}>
+      <RNView style={styles.tourContent}>
         <Text style={styles.tourTitle} numberOfLines={1}>{item.title}</Text>
-        <View style={styles.tourInfoRow}>
-          <Ionicons name={getIconName("time-outline")} size={14} color="#94A3B8" />
+        <RNView style={styles.tourInfoRow}>
+          <Ionicons name="time-outline" size={14} color="#94A3B8" />
           <Text style={styles.tourDuration}>{item.estimated_duration || 'Half Day'}</Text>
-        </View>
+        </RNView>
         
-        <View style={styles.tourFooter}>
-          <View>
+        <RNView style={styles.tourFooter}>
+          <RNView style={{ backgroundColor: 'transparent' }}>
             <Text style={styles.fromText}>From</Text>
             <Text style={styles.tourPrice}>₱{item.price || '999'}</Text>
-          </View>
+          </RNView>
           <TouchableOpacity style={styles.bookButton}>
             <Text style={styles.bookButtonText}>Book</Text>
           </TouchableOpacity>
-        </View>
-      </View>
+        </RNView>
+      </RNView>
     </TouchableOpacity>
   );
 
@@ -108,6 +105,7 @@ export default function HomeScreen() {
       end={{ x: 1, y: 1 }}
       style={styles.gradientBackground}
     >
+      <StatusBar barStyle="light-content" translucent backgroundColor="transparent" />
       <ScrollView 
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.scrollContent}
@@ -115,17 +113,17 @@ export default function HomeScreen() {
           <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
         }
       >
-        {/* Header Section - Simplified without logo */}
+        {/* Header Section */}
         <View style={styles.headerSection}>
           {/* Decorative Travel Icons */}
-          <View style={styles.decorativeIcons}>
-            <Ionicons name={getIconName("car-sport-outline")} size={40} color="rgba(255, 255, 255, 0.15)" style={styles.icon1} />
-            <Ionicons name={getIconName("compass-outline")} size={36} color="rgba(255, 255, 255, 0.12)" style={styles.icon2} />
-            <Ionicons name={getIconName("location-outline")} size={32} color="rgba(255, 255, 255, 0.15)" style={styles.icon3} />
-            <Ionicons name={getIconName("map-outline")} size={38} color="rgba(255, 255, 255, 0.12)" style={styles.icon4} />
-            <Ionicons name={getIconName("navigate-outline")} size={34} color="rgba(255, 255, 255, 0.15)" style={styles.icon5} />
-            <Ionicons name={getIconName("bus-outline")} size={30} color="rgba(255, 255, 255, 0.12)" style={styles.icon6} />
-          </View>
+          <RNView style={styles.decorativeIcons}>
+            <Ionicons name="car-sport-outline" size={40} color="rgba(255, 255, 255, 0.15)" style={styles.icon1} />
+            <Ionicons name="compass-outline" size={36} color="rgba(255, 255, 255, 0.12)" style={styles.icon2} />
+            <Ionicons name="location" size={32} color="rgba(255, 255, 255, 0.15)" style={styles.icon3} />
+            <Ionicons name="map-outline" size={38} color="rgba(255, 255, 255, 0.12)" style={styles.icon4} />
+            <Ionicons name="navigate-outline" size={34} color="rgba(255, 255, 255, 0.15)" style={styles.icon5} />
+            <Ionicons name="bus-outline" size={30} color="rgba(255, 255, 255, 0.12)" style={styles.icon6} />
+          </RNView>
           
           <View style={styles.headerTextContainer}>
             <Text style={styles.greeting}>{greeting}! 👋</Text>
@@ -136,7 +134,7 @@ export default function HomeScreen() {
         </View>
 
         {/* Main Content Card */}
-        <View style={styles.mainContent}>
+        <RNView style={styles.mainContent}>
           {/* Main Booking Card */}
           <TouchableOpacity 
             style={styles.mainBookingCard}
@@ -149,30 +147,30 @@ export default function HomeScreen() {
               end={{ x: 1, y: 0 }}
               style={styles.bookingGradient}
             >
-              <View style={styles.bookingContent}>
-                <View style={styles.bookingIcon}>
-                  <Ionicons name={getIconName("car-sport-outline")} size={40} color={white} />
-                </View>
-                <View style={styles.bookingText}>
+              <RNView style={styles.bookingContent}>
+                <RNView style={styles.bookingIcon}>
+                  <Ionicons name="car-sport-outline" size={40} color={white} />
+                </RNView>
+                <RNView style={styles.bookingText}>
                   <Text style={styles.bookingTitle}>Ready to Ride?</Text>
                   <Text style={styles.bookingSubtitle}>
                     Book a tricycle ride across Bustos
                   </Text>
-                </View>
-                <Ionicons name={getIconName("arrow-forward")} size={24} color={white} />
-              </View>
+                </RNView>
+                <Ionicons name="arrow-forward" size={24} color={white} />
+              </RNView>
             </LinearGradient>
           </TouchableOpacity>
 
           {/* Quick Actions */}
-          <View style={styles.actionsSection}>
+          <RNView style={styles.actionsSection}>
             <Text style={styles.sectionTitle}>Quick Actions</Text>
-            <View style={styles.actionsGrid}>
+            <RNView style={styles.actionsGrid}>
               {[
-                { icon: 'car-sport-outline', title: 'Book Ride', color: oceanBlue, onPress: () => router.push('/booking') },
-                { icon: 'map-outline', title: 'Tours', color: tropicalTeal, onPress: () => router.push('/tours') },
-                { icon: 'calendar-outline', title: 'My Trips', color: lushGreen, onPress: () => router.push('/history') },
-                { icon: 'wallet-outline', title: 'Wallet', color: sunshineYellow, onPress: () => router.push('/wallet') },
+                { icon: 'car-sport-outline' as const, title: 'Book Ride', color: oceanBlue, onPress: () => router.push('/booking') },
+                { icon: 'map-outline' as const, title: 'Tours', color: tropicalTeal, onPress: () => router.push('/tours') },
+                { icon: 'calendar-outline' as const, title: 'My Trips', color: lushGreen, onPress: () => router.push('/history') },
+                { icon: 'wallet-outline' as const, title: 'Wallet', color: sunshineYellow, onPress: () => router.push('/wallet') },
               ].map((action, index) => (
                 <TouchableOpacity 
                   key={index} 
@@ -180,44 +178,44 @@ export default function HomeScreen() {
                   activeOpacity={0.9}
                   onPress={action.onPress}
                 >
-                  <View style={[styles.actionIcon, { backgroundColor: `${action.color}15` }]}>
-                    <Ionicons name={getIconName(action.icon)} size={24} color={action.color} />
-                  </View>
+                  <RNView style={[styles.actionIcon, { backgroundColor: `${action.color}15` }]}>
+                    <Ionicons name={action.icon} size={24} color={action.color} />
+                  </RNView>
                   <Text style={styles.actionTitle}>{action.title}</Text>
                 </TouchableOpacity>
               ))}
-            </View>
-          </View>
+            </RNView>
+          </RNView>
 
           {/* Stats */}
-          <View style={styles.statsSection}>
+          <RNView style={styles.statsSection}>
             <Text style={styles.sectionTitle}>Your Travel Stats</Text>
-            <View style={styles.statsGrid}>
-              <View style={styles.statCard}>
-                <Ionicons name={getIconName("checkmark-circle")} size={24} color={lushGreen} />
-                <View style={styles.statContent}>
+            <RNView style={styles.statsGrid}>
+              <RNView style={styles.statCard}>
+                <Ionicons name="checkmark-circle" size={24} color={lushGreen} />
+                <RNView style={styles.statContent}>
                   <Text style={styles.statNumber}>0</Text>
                   <Text style={styles.statLabel}>Completed Rides</Text>
-                </View>
-              </View>
-              <View style={styles.statCard}>
-                <Ionicons name={getIconName("star")} size={24} color={sunshineYellow} />
-                <View style={styles.statContent}>
+                </RNView>
+              </RNView>
+              <RNView style={styles.statCard}>
+                <Ionicons name="star" size={24} color={sunshineYellow} />
+                <RNView style={styles.statContent}>
                   <Text style={styles.statNumber}>0</Text>
                   <Text style={styles.statLabel}>Rating</Text>
-                </View>
-              </View>
-            </View>
-          </View>
+                </RNView>
+              </RNView>
+            </RNView>
+          </RNView>
 
           {/* Popular Tours */}
-          <View style={styles.toursSection}>
-            <View style={styles.sectionHeader}>
+          <RNView style={styles.toursSection}>
+            <RNView style={styles.sectionHeader}>
               <Text style={styles.sectionTitle}>Explore Bustos</Text>
               <TouchableOpacity onPress={() => router.push('/tours')}>
                 <Text style={styles.viewAll}>View All →</Text>
               </TouchableOpacity>
-            </View>
+            </RNView>
 
             {tours.length > 0 ? (
               <FlatList
@@ -229,49 +227,49 @@ export default function HomeScreen() {
                 contentContainerStyle={styles.toursList}
               />
             ) : (
-              <View style={styles.emptyTours}>
-                <Ionicons name={getIconName("compass-outline")} size={50} color="#E2E8F0" />
+              <RNView style={styles.emptyTours}>
+                <Ionicons name="compass-outline" size={50} color="#E2E8F0" />
                 <Text style={styles.emptyText}>No tours available</Text>
                 <Text style={styles.emptySubtext}>Check back soon for exciting tours!</Text>
-              </View>
+              </RNView>
             )}
-          </View>
+          </RNView>
 
           {/* Top Destinations */}
-          <View style={styles.destinationsSection}>
+          <RNView style={styles.destinationsSection}>
             <Text style={styles.sectionTitle}>Top Destinations</Text>
-            <View style={styles.destinationsGrid}>
+            <RNView style={styles.destinationsGrid}>
               {[
-                { name: 'Bustos Dam', icon: 'water-outline' },
-                { name: 'San Rafael Church', icon: 'business-outline' },
-                { name: 'Bustos Plaza', icon: 'location-outline' },
-                { name: 'Local Markets', icon: 'cart-outline' },
+                { name: 'Bustos Dam', icon: 'water-outline' as const },
+                { name: 'San Rafael Church', icon: 'business-outline' as const },
+                { name: 'Bustos Plaza', icon: 'location' as const },
+                { name: 'Local Markets', icon: 'cart-outline' as const },
               ].map((place, index) => (
                 <TouchableOpacity key={index} style={styles.destinationCard}>
-                  <View style={styles.destinationIcon}>
-                    <Ionicons name={getIconName(place.icon)} size={24} color={oceanBlue} />
-                  </View>
+                  <RNView style={styles.destinationIcon}>
+                    <Ionicons name={place.icon} size={24} color={oceanBlue} />
+                  </RNView>
                   <Text style={styles.destinationName}>{place.name}</Text>
                 </TouchableOpacity>
               ))}
-            </View>
-          </View>
+            </RNView>
+          </RNView>
 
           {/* Safety Banner */}
-          <View style={styles.safetyCard}>
-            <View style={styles.safetyIcon}>
-              <Ionicons name={getIconName("shield-checkmark")} size={28} color={lushGreen} />
-            </View>
-            <View style={styles.safetyContent}>
+          <RNView style={styles.safetyCard}>
+            <RNView style={styles.safetyIcon}>
+              <Ionicons name="shield-checkmark" size={28} color={lushGreen} />
+            </RNView>
+            <RNView style={styles.safetyContent}>
               <Text style={styles.safetyTitle}>Travel Safe with TripGabay</Text>
               <Text style={styles.safetyText}>
                 All drivers verified • Vehicles inspected • 24/7 support
               </Text>
-            </View>
-          </View>
+            </RNView>
+          </RNView>
 
-          <View style={styles.spacer} />
-        </View>
+          <RNView style={styles.spacer} />
+        </RNView>
       </ScrollView>
     </LinearGradient>
   );
@@ -286,7 +284,7 @@ const styles = StyleSheet.create({
     paddingBottom: 40,
   },
   headerSection: {
-    paddingTop: 80,
+    paddingTop: 50,
     paddingBottom: 40,
     paddingHorizontal: 24,
     backgroundColor: 'transparent',
@@ -525,11 +523,13 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: '#94A3B8',
     marginBottom: 2,
+    backgroundColor: 'transparent',
   },
   tourPrice: {
     fontSize: 22,
     fontWeight: '800',
     color: oceanBlue,
+    backgroundColor: 'transparent',
   },
   bookButton: {
     backgroundColor: oceanBlue,

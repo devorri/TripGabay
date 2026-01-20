@@ -211,7 +211,7 @@ export default function ToursScreen() {
         </View>
         
         <View style={styles.tourFooter}>
-          <View>
+          <View style={{ backgroundColor: 'transparent' }}>
             <Text style={styles.fromText}>Starting from</Text>
             <Text style={styles.tourPrice}>₱{item.price || '999'}</Text>
           </View>
@@ -330,10 +330,10 @@ export default function ToursScreen() {
             <Text style={styles.sectionTitle}>Tour Categories</Text>
             <View style={styles.categoriesGrid}>
               {[
-                { icon: 'home-outline', label: 'Cultural', color: oceanBlue },
-                { icon: 'leaf-outline', label: 'Nature', color: lushGreen },
-                { icon: 'restaurant-outline', label: 'Food', color: sunshineYellow },
-                { icon: 'heart-outline', label: 'Spiritual', color: '#9C27B0' },
+                { icon: 'home-outline' as const, label: 'Cultural', color: oceanBlue },
+                { icon: 'leaf-outline' as const, label: 'Nature', color: lushGreen },
+                { icon: 'restaurant-outline' as const, label: 'Food', color: sunshineYellow },
+                { icon: 'heart-outline' as const, label: 'Spiritual', color: '#9C27B0' },
               ].map((category, index) => (
                 <TouchableOpacity key={index} style={styles.categoryCard}>
                   <View style={[styles.categoryIcon, { backgroundColor: `${category.color}15` }]}>
@@ -350,12 +350,12 @@ export default function ToursScreen() {
             <Text style={styles.sectionTitle}>What's Included</Text>
             <View style={styles.includedList}>
               {[
-                { icon: 'car-outline', text: 'Comfortable transportation' },
-                { icon: 'guide-dog', text: 'Expert local guide' },
-                { icon: 'fast-food-outline', text: 'Meals as per itinerary' },
-                { icon: 'camera-outline', text: 'Photo opportunities' },
-                { icon: 'shield-checkmark-outline', text: 'Travel insurance' },
-                { icon: 'water-outline', text: 'Drinking water' },
+                { icon: 'car-outline' as const, text: 'Comfortable transportation' },
+                { icon: 'camera-outline' as const, text: 'Expert local guide' },
+                { icon: 'fast-food-outline' as const, text: 'Meals as per itinerary' },
+                { icon: 'camera-outline' as const, text: 'Photo opportunities' },
+                { icon: 'shield-checkmark' as const, text: 'Travel insurance' },
+                { icon: 'water-outline' as const, text: 'Drinking water' },
               ].map((item, index) => (
                 <View key={index} style={styles.includedItem}>
                   <Ionicons name={item.icon} size={20} color={tropicalTeal} />
@@ -676,11 +676,13 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: 'rgba(255, 255, 255, 0.8)',
     marginBottom: 2,
+    backgroundColor: 'transparent',
   },
   tourPrice: {
     fontSize: 24,
     fontWeight: '800',
     color: white,
+    backgroundColor: 'transparent',
   },
   viewButton: {
     backgroundColor: 'rgba(255, 255, 255, 0.2)',

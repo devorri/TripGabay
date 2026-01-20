@@ -34,7 +34,7 @@ export default function AdminLayout() {
         fontWeight: '800',
         fontSize: 18,
       },
-      headerTitleAlign: 'center', // Keep branding centered like the logo
+      headerTitleAlign: 'center',
     }}>
       
       {/* 1. Dashboard / Stats */}
@@ -61,6 +61,15 @@ export default function AdminLayout() {
         options={{ 
           title: 'Fare Matrix', 
           tabBarIcon: ({ color }) => <FontAwesome name="map-signs" size={22} color={color} /> 
+        }} 
+      />
+
+      {/* 4. Admin Profile */}
+      <Tabs.Screen 
+        name="profile" 
+        options={{ 
+          title: 'Profile', 
+          tabBarIcon: ({ color }) => <FontAwesome name="user-circle" size={22} color={color} /> 
         }} 
       />
       
