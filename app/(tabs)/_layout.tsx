@@ -1,37 +1,25 @@
 import React from 'react';
 import FontAwesome from '@expo/vector-icons/FontAwesome';
 import { Tabs } from 'expo-router';
-import { Image, View, StyleSheet } from 'react-native';
+import { Image, StyleSheet } from 'react-native';
 
-import Colors from '@/constants/Colors';
-import { useColorScheme } from '@/components/useColorScheme';
-
-/**
- * TabBarIcon Component
- * Uses FontAwesome for clean, vector-based navigation icons.
- */
 function TabBarIcon(props: {
   name: React.ComponentProps<typeof FontAwesome>['name'];
   color: string;
 }) {
-  return <FontAwesome size={24} style={{ marginBottom: -3 }} {...props} />;
+  return <FontAwesome size={22} style={{ marginBottom: -3 }} {...props} />;
 }
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
-  // Branding Colors from your Logo
-  const brandBlue = '#1D63B4'; // Navy/Blue from logo background
-  const brandGold = '#EBC351'; // Golden Yellow from logo tricycle
+  const brandBlue = '#1D63B4'; 
+  const brandGold = '#EBC351'; 
 
   return (
     <Tabs
       screenOptions={{
-        // Using the Golden Yellow for active icons and Navy for text
         tabBarActiveTintColor: brandGold,
         tabBarInactiveTintColor: brandBlue,
         
-        // Tab Bar Styling (Dominant White)
         tabBarStyle: {
           backgroundColor: '#FFFFFF',
           borderTopWidth: 1,
@@ -41,16 +29,14 @@ export default function TabLayout() {
           paddingTop: 5,
         },
 
-        // Header Styling (Light Style)
         headerStyle: {
           backgroundColor: '#FFFFFF',
-          elevation: 0, // Remove shadow for Android
-          shadowOpacity: 0, // Remove shadow for iOS
+          elevation: 0,
+          shadowOpacity: 0,
           borderBottomWidth: 1,
           borderBottomColor: '#F2F2F2',
         },
 
-        // Center the Logo in the Header
         headerTitleAlign: 'center',
         headerTitle: () => (
           <Image
@@ -60,39 +46,48 @@ export default function TabLayout() {
         ),
       }}>
       
-      {/* 1. Home Screen (Fare Selection & Tours) */}
+      {/* 1. Home */}
       <Tabs.Screen
         name="index"
         options={{
           title: 'Home',
-          tabBarIcon: ({ color }) => <TabBarIcon name="home" color={color} />,
+          tabBarIcon: ({ color }) => <TabBarIcon name="th-large" color={color} />,
         }}
       />
 
-      {/* 2. Map Screen (Real-time Driver Tracking) */}
+      {/* 2. NEW: Booking (The Ride Engine) */}
+      <Tabs.Screen
+        name="booking"
+        options={{
+          title: 'Book Ride',
+          tabBarIcon: ({ color }) => <TabBarIcon name="motorcycle" color={color} />,
+        }}
+      />
+
+      {/* 3. Explorer (Map) */}
       <Tabs.Screen
         name="map"
         options={{
           title: 'Explorer',
-          tabBarIcon: ({ color }) => <TabBarIcon name="map" color={color} />,
+          tabBarIcon: ({ color }) => <TabBarIcon name="map-marker" color={color} />,
         }}
       />
 
-      {/* 3. Wallet Screen (Balance & Transactions) */}
+      {/* 4. Wallet */}
       <Tabs.Screen
         name="wallet"
         options={{
           title: 'Wallet',
-          tabBarIcon: ({ color }) => <TabBarIcon name="money" color={color} />,
+          tabBarIcon: ({ color }) => <TabBarIcon name="credit-card" color={color} />,
         }}
       />
 
-      {/* 4. Profile Screen (User Settings & Verification) */}
+      {/* 5. Account */}
       <Tabs.Screen
         name="profile"
         options={{
           title: 'Account',
-          tabBarIcon: ({ color }) => <TabBarIcon name="user-circle" color={color} />,
+          tabBarIcon: ({ color }) => <TabBarIcon name="user" color={color} />,
         }}
       />
     </Tabs>
@@ -102,7 +97,7 @@ export default function TabLayout() {
 const styles = StyleSheet.create({
   headerLogo: {
     width: 120,
-    height: 40,
+    height: 35,
     resizeMode: 'contain',
   },
 });
