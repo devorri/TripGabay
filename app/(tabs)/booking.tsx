@@ -15,6 +15,7 @@ import { supabase } from '@/lib/supabase';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 // Ocean-inspired blue theme
 const oceanBlue = '#1A73E8';
@@ -63,57 +64,87 @@ export default function BookingScreen() {
 
     setLoading(true);
     
-    // Create booking in database
     try {
-      const { data: userData } = await supabase.auth.getUser();
+      // Get user ID from AsyncStorage (where login stores it)
+      const userId = await AsyncStorage.getItem('user_id');
       
-      if (!userData.user) {
-        Alert.alert("Authentication Required", "Please login to book a ride.");
-        router.push('/(auth)/login');
+      console.log("User ID from AsyncStorage:", userId);
+      
+      if (!userId) {
+        Alert.alert(
+          "Login Required", 
+          "Please login to book a ride.",
+          [
+            { 
+              text: "Login", 
+              onPress: () => router.push('/(auth)/login') 
+            },
+            { 
+              text: "Cancel", 
+              style: "cancel" 
+            }
+          ]
+        );
+        setLoading(false);
         return;
       }
 
+      // Optional: Verify user exists in profiles table
       const { data: profileData } = await supabase
         .from('profiles')
         .select('id')
-        .eq('id', userData.user.id)
+        .eq('id', userId)
         .single();
 
       if (!profileData) {
         Alert.alert("Profile Error", "Please complete your profile first.");
+        setLoading(false);
         return;
       }
 
       // Create booking record
-      const { error: bookingError } = await supabase
+      const bookingData = {
+        customer_id: userId,
+        origin: selectedDest.origin_toda,
+        destination: selectedDest.destination_brgy,
+        booking_type: 'standard',
+        status: 'pending',
+        total_fare: selectedDest.base_fare,
+        distance_category: selectedDest.distance_category,
+        created_at: new Date().toISOString()
+      };
+
+      console.log("Creating booking with data:", bookingData);
+
+      const { data: newBooking, error: bookingError } = await supabase
         .from('bookings')
-        .insert({
-          customer_id: profileData.id,
-          booking_type: 'standard',
-          status: 'pending',
-          total_fare: selectedDest.base_fare,
-          created_at: new Date().toISOString()
-        });
+        .insert(bookingData)
+        .select()
+        .single();
 
       if (bookingError) {
         console.error('Booking error:', bookingError);
         Alert.alert("Booking Failed", "Unable to create booking. Please try again.");
+        setLoading(false);
         return;
       }
 
       // Show success message
       setLoading(false);
       Alert.alert(
-        "Ride Requested!",
-        `Looking for drivers from ${selectedDest.origin_toda} to ${selectedDest.destination_brgy}\n\nFare: ₱${selectedDest.base_fare}`,
+        "🚗 Ride Requested Successfully!",
+        `From: ${selectedDest.origin_toda}\nTo: ${selectedDest.destination_brgy}\nFare: ₱${selectedDest.base_fare}`,
         [
           { 
             text: "Track Ride", 
             onPress: () => router.push('/(tabs)/map') 
           },
           { 
-            text: "OK", 
-            style: "cancel" 
+            text: "Book Another", 
+            onPress: () => {
+              setSelectedDest(null);
+              setSearchText('');
+            }
           }
         ]
       );
@@ -123,9 +154,8 @@ export default function BookingScreen() {
       setSearchText('');
 
     } catch (error) {
-      console.error('Error:', error);
+      console.error('Booking error:', error);
       Alert.alert("Error", "Something went wrong. Please try again.");
-    } finally {
       setLoading(false);
     }
   }
@@ -216,7 +246,6 @@ export default function BookingScreen() {
                     ))
                   ) : (
                     <View style={styles.noResults}>
-                      
                       <Text style={styles.noResultsText}>No routes found</Text>
                     </View>
                   )}
